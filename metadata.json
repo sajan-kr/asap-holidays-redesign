@@ -1,0 +1,6 @@
+{
+  "name": "ASAP Holidays — Custom Holiday Packages, Flights, Cruises & Visa Desk",
+  "description": "IATA-accredited travel agency crafting custom domestic and international holiday packages, flight bookings, cruises, and visa assistance since 2016.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
