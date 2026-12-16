@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { DESTINATIONS } from '../data/travelData';
+import logo from "../assets/images/logo.png";
 
 const MENU1: Array<{ label: string; to: string; tag?: 'TRENDING' | 'HONEYMOON' | 'SEASON' | 'POPULAR' | 'NEW' }> = [
   { label: 'Bali', to: '/bali-tour-packages', tag: 'TRENDING' },
@@ -223,9 +224,13 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
 
         {/* Main Header Row */}
         <div className="wrap h-14 flex items-center justify-between gap-4">
-          <Link to="/" aria-label="ASAP Holidays home" className="shrink-0">
+          <Link
+            to="/"
+            aria-label="ASAP Holidays home"
+            className="shrink-0"
+          >
             <img
-              src="/src/assets/images/logo.png"
+              src={logo}
               alt="ASAP Holidays"
               className="h-12 w-auto object-contain"
             />
