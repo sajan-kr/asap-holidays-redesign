@@ -836,6 +836,8 @@ export function SitemapPage() {
             <li><Link to="/international-tour-packages" className="hover:text-[#E46F00]">International Tour Packages</Link></li>
             <li><Link to="/india-tour-packages" className="hover:text-[#E46F00]">India Tour Packages</Link></li>
             <li><Link to="/honeymoon-packages" className="hover:text-[#E46F00]">Honeymoon Packages</Link></li>
+            <li><Link to="/luxury-tour-packages" className="hover:text-[#E46F00]">Luxury Tour Packages</Link></li>
+            <li><Link to="/weekend-getaways" className="hover:text-[#E46F00]">Weekend Getaways</Link></li>
             <li><Link to="/plan-with-experts" className="hover:text-[#E46F00]">Plan with Experts</Link></li>
             <li><Link to="/flights" className="hover:text-[#E46F00]">Flights</Link></li>
             <li><Link to="/cruise-packages" className="hover:text-[#E46F00]">Cruise Packages</Link></li>

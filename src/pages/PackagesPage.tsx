@@ -12,7 +12,14 @@ import { PackageCard } from '../components/PackageCard';
 import { DestinationVisual } from '../components/DestinationVisual';
 import { NotFoundPage } from './InfoPages';
 
-export type PackagesPresetMode = 'all' | 'international' | 'india' | 'honeymoon' | 'destination';
+export type PackagesPresetMode =
+  | 'all'
+  | 'international'
+  | 'india'
+  | 'honeymoon'
+  | 'luxury'
+  | 'weekend'
+  | 'destination';
 
 interface PackagesPageProps {
   mode?: PackagesPresetMode;
@@ -54,9 +61,9 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
 
   const query = searchParams.get('q') || '';
   const paramRegion = (searchParams.get('region') as RegionType | 'All') || 'All';
-  const paramStyle = (searchParams.get('style') as TravelStyle | 'All') || 'All';
+  const paramStyle = ((searchParams.get('style') || searchParams.get('who')) as TravelStyle | 'All') || 'All';
   const duration = searchParams.get('duration') || '';
-  const maxBudget = Number(searchParams.get('budget') || 250000);
+  const maxBudget = Number(searchParams.get('budget') || 300000);
   const sort = (searchParams.get('sort') as SortMode) || 'recommended';
 
   const effectiveRegion: RegionType | 'All' =
@@ -71,7 +78,8 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
 
   const updateParam = (key: string, value: string) => {
     const next = new URLSearchParams(searchParams);
-    if (!value || value === 'All' || (key === 'budget' && value === '250000')) {
+    if (key === 'style') next.delete('who');
+    if (!value || value === 'All' || (key === 'budget' && value === '300000')) {
       next.delete(key);
     } else {
       next.set(key, value);
@@ -87,6 +95,8 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
     const q = query.trim().toLowerCase();
     const list = PACKAGES.filter((pkg) => {
       if (activeDest && pkg.destinationSlug !== activeDest.slug) return false;
+      if (mode === 'luxury' && !pkg.isLuxury && pkg.startingPrice < 140000) return false;
+      if (mode === 'weekend' && !pkg.isWeekend && pkg.nights > 5) return false;
       if (q) {
         const matchesText =
           pkg.title.toLowerCase().includes(q) ||
@@ -108,7 +118,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
     if (sort === 'price-desc') return [...list].sort((a, b) => b.startingPrice - a.startingPrice);
     if (sort === 'duration-asc') return [...list].sort((a, b) => a.nights - b.nights);
     return list;
-  }, [activeDest, query, effectiveRegion, effectiveStyle, duration, maxBudget, sort]);
+  }, [activeDest, mode, query, effectiveRegion, effectiveStyle, duration, maxBudget, sort]);
 
   // Featured ASAP Hit Pick for banner aside
   const hitPickPkg = useMemo(() => {
@@ -117,6 +127,8 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
     }
     if (mode === 'india') return PACKAGES.find((p) => p.region === 'Domestic') || PACKAGES[0];
     if (mode === 'honeymoon') return PACKAGES.find((p) => p.who === 'COUPLE') || PACKAGES[0];
+    if (mode === 'luxury') return PACKAGES.find((p) => p.isLuxury) || PACKAGES[0];
+    if (mode === 'weekend') return PACKAGES.find((p) => p.isWeekend) || PACKAGES[0];
     return PACKAGES[0];
   }, [activeDest, mode]);
 
@@ -159,6 +171,24 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
         subtitle:
           'Overwater bungalows in Maldives, Ubud private pool villas in Bali, and candlelit houseboats in Kashmir & Kerala crafted for newlyweds.',
         bgImage: DESTINATIONS.find((d) => d.slug === 'maldives')?.image || DESTINATIONS[0].image,
+      };
+    }
+    if (mode === 'luxury') {
+      return {
+        kicker: '5-Star & Private Villa Collection',
+        title: 'Luxury Holiday Packages',
+        subtitle:
+          'All-inclusive seaplane water villas in Maldives, private chauffeur-driven Swiss & Italian escapes, and bespoke 5-star journeys crafted by senior specialists.',
+        bgImage: DESTINATIONS.find((d) => d.slug === 'maldives')?.image || DESTINATIONS[0].image,
+      };
+    }
+    if (mode === 'weekend') {
+      return {
+        kicker: 'Short 3 to 5 Night Breaks',
+        title: 'Weekend & Express Getaways',
+        subtitle:
+          'Quick international and domestic escapes across Goa, Dubai, Baku, Nepal, Kashmir, and Himachal—built around long weekends with effortless transfers.',
+        bgImage: DESTINATIONS.find((d) => d.slug === 'goa')?.image || DESTINATIONS[0].image,
       };
     }
     return {
@@ -376,6 +406,12 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
               <Link to="/honeymoon-packages" className="hover:text-[#21242C] whitespace-nowrap">
                 Honeymoon Specials
               </Link>
+              <Link to="/luxury-tour-packages" className="hover:text-[#21242C] whitespace-nowrap">
+                Luxury Holidays
+              </Link>
+              <Link to="/weekend-getaways" className="hover:text-[#21242C] whitespace-nowrap">
+                Weekend Getaways
+              </Link>
               <Link to="/cruise-packages" className="hover:text-[#21242C] whitespace-nowrap">
                 Cruise Holidays
               </Link>
@@ -531,7 +567,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
               <input
                 type="range"
                 min={20000}
-                max={250000}
+                max={300000}
                 step={5000}
                 value={maxBudget}
                 onChange={(e) => updateParam('budget', e.target.value)}
@@ -540,7 +576,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
               />
               <div className="flex justify-between text-[10px] text-[#6B6F78] mt-1 tabular-nums">
                 <span>₹20,000</span>
-                <span>₹2,50,000</span>
+                <span>₹3,00,000</span>
               </div>
             </div>
 
@@ -564,7 +600,8 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white border border-[#EFE4D7] px-4 py-3">
               <div className="text-xs text-[#6B6F78]">
                 Showing <strong className="text-[#21242C]">{filteredPackages.length}</strong> curated{' '}
-                {activeDest ? `${activeDest.name} ` : ''}itineraries
+                {activeDest ? `${activeDest.name} ` : ''}itineraries ·{' '}
+                <span className="text-[#9A8E80]">Sample rates (demo catalog)</span>
               </div>
               <div className="flex items-center gap-2">
                 <label htmlFor="pkg-sort" className="text-xs font-bold text-[#6B6F78]">
@@ -597,7 +634,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
                     : 'Try raising the budget slider or clearing filters, or ask our experts to build a bespoke quote.'}
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-1">
-                  {(query || duration || effectiveStyle !== 'All' || maxBudget < 250000) && (
+                  {(query || duration || effectiveStyle !== 'All' || maxBudget < 300000) && (
                     <button
                       type="button"
                       onClick={resetFilters}
@@ -617,7 +654,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {filteredPackages.map((pkg) => (
-                  <PackageCard key={pkg.slug} pkg={pkg} />
+                  <PackageCard key={pkg.slug} pkg={pkg} onOpenInquiry={onOpenInquiry} />
                 ))}
               </div>
             )}
@@ -630,7 +667,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {sameRegionPackages.map((pkg) => (
-                    <PackageCard key={pkg.slug} pkg={pkg} />
+                    <PackageCard key={pkg.slug} pkg={pkg} onOpenInquiry={onOpenInquiry} />
                   ))}
                 </div>
               </div>

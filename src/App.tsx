@@ -76,6 +76,14 @@ function AppShell() {
             path="/honeymoon-packages"
             element={<PackagesPage mode="honeymoon" onOpenInquiry={openInquiry} />}
           />
+          <Route
+            path="/luxury-tour-packages"
+            element={<PackagesPage mode="luxury" onOpenInquiry={openInquiry} />}
+          />
+          <Route
+            path="/weekend-getaways"
+            element={<PackagesPage mode="weekend" onOpenInquiry={openInquiry} />}
+          />
 
           {/* Package Booking & Detail Routes */}
           <Route path="/packages/:slug" element={<PackageDetailPage onOpenInquiry={openInquiry} />} />

@@ -126,7 +126,7 @@ export function DestinationsPage({ onOpenInquiry }: DestinationsPageProps) {
             {relatedPackages.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {relatedPackages.map((pkg) => (
-                  <PackageCard key={pkg.slug} pkg={pkg} />
+                  <PackageCard key={pkg.slug} pkg={pkg} onOpenInquiry={onOpenInquiry} />
                 ))}
               </div>
             ) : (

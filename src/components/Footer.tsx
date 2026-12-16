@@ -140,6 +140,8 @@ export function Footer() {
               <li><Link to="/contact" className="text-[#E9E2D9] hover:text-[#FF9A2E] transition-colors">Contact us</Link></li>
               <li><Link to="/faq" className="text-[#E9E2D9] hover:text-[#FF9A2E] transition-colors">FAQs</Link></li>
               <li><Link to="/pay-online" className="text-[#E9E2D9] hover:text-[#FF9A2E] transition-colors">Pay online</Link></li>
+              <li><Link to="/luxury-tour-packages" className="text-[#E9E2D9] hover:text-[#FF9A2E] transition-colors">Luxury Packages</Link></li>
+              <li><Link to="/weekend-getaways" className="text-[#E9E2D9] hover:text-[#FF9A2E] transition-colors">Weekend Getaways</Link></li>
               <li><Link to="/visa" className="text-[#E9E2D9] hover:text-[#FF9A2E] transition-colors">Visa Assistance</Link></li>
               <li><Link to="/flights" className="text-[#E9E2D9] hover:text-[#FF9A2E] transition-colors">Flights</Link></li>
               <li><Link to="/cruise-packages" className="text-[#E9E2D9] hover:text-[#FF9A2E] transition-colors">Cruise Packages</Link></li>
@@ -260,7 +262,7 @@ export function Footer() {
               honDests.map((d) => (
                 <Link
                   key={d.slug}
-                  to={`/${d.slug}-tour-packages?who=COUPLE`}
+                  to={`/${d.slug}-tour-packages?style=COUPLE`}
                   className="px-3.5 py-1.5 rounded-full border border-white/15 text-[#E9E2D9] text-[13px] font-medium hover:border-[#FF8000] hover:text-white hover:bg-[#FF8000]/15 transition-colors"
                 >
                   {d.name} Honeymoon Packages
@@ -274,7 +276,7 @@ export function Footer() {
           <span>
             ASAP Holidays — A unit of <b className="text-[#FF8000]">VMS Travel Tech India Private Ltd.</b> © 2026 · All rights reserved.
           </span>
-          <span>IATA Accredited · New Delhi, India</span>
+          <span>Sample rates, ratings &amp; offers shown for demo preview · IATA Accredited · New Delhi, India</span>
         </div>
       </div>
     </footer>

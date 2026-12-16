@@ -179,6 +179,17 @@
   scroll-snap-align: start;
 }
 
+/* Google Reviews Rail */
+.asap-grev {
+  grid-auto-columns: calc((100% - 16px) / 2);
+}
+
+@media (max-width: 760px) {
+  .asap-grev {
+    grid-auto-columns: 88%;
+  }
+}
+
 /* Exact Reference Package Card (.card2) */
 .asap-itr {
   grid-auto-columns: calc((100% - 32px) / 3);
@@ -337,12 +348,22 @@
   min-height: 2.5em;
 }
 
+.card2 .hl {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .card2 .row {
   margin-top: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding-top: 12px;
   border-top: 1px dashed #eedccb;
 }
@@ -359,6 +380,39 @@
   display: block;
   color: var(--head);
   font-size: 13px;
+}
+
+.btn-enq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #f0c9a3;
+  background: #fff8f0;
+  color: #b85400;
+  font: 700 12px var(--bf);
+  padding: 7px 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-enq:hover {
+  background: #2b2b2b;
+  color: #fff;
+  border-color: #2b2b2b;
+}
+
+.card2 .btn-o {
+  padding: 4px 4px 4px 12px;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.card2 .btn-o::after {
+  width: 24px;
+  height: 24px;
+  background-size: 12px;
 }
 
 /* Exclusive boarding pass deal card (.ex) */

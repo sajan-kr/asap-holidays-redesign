@@ -25,6 +25,12 @@ export function CustomizeTripPage() {
     const mParam = searchParams.get('m') || '';
     const aParam = Number(searchParams.get('a') || searchParams.get('adults') || 2);
     const cParam = Number(searchParams.get('c') || searchParams.get('children') || 0);
+    const tierParam = searchParams.get('tier') || '';
+    const tierMap: Record<string, string> = {
+      threeStar: '3 Star',
+      fourStar: '4 Star',
+      fiveStar: '5 Star / Luxury',
+    };
 
     return {
       destination: matchedDest ? matchedDest.name : rawDest || undefined,
@@ -32,6 +38,8 @@ export function CustomizeTripPage() {
       adults: Number.isFinite(aParam) && aParam > 0 ? aParam : 2,
       children: Number.isFinite(cParam) && cParam >= 0 ? cParam : 0,
       occasion: occMap[occ.toUpperCase()] || undefined,
+      hotelTier: tierMap[tierParam] || undefined,
+      packageTitle: pkg?.title,
     };
   }, [searchParams]);
 

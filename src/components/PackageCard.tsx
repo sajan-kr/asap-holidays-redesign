@@ -4,10 +4,12 @@ import { DestinationVisual } from './DestinationVisual';
 
 interface PackageCardProps {
   pkg: HolidayPackage;
+  onOpenInquiry?: (destination?: string, title?: string) => void;
 }
 
-export function PackageCard({ pkg }: PackageCardProps) {
+export function PackageCard({ pkg, onOpenInquiry }: PackageCardProps) {
   const detailUrl = `/packages/${pkg.slug}`;
+  const highlightLine = pkg.highlights.slice(0, 2).join(' · ');
 
   return (
     <article className="card2 group">
@@ -43,11 +45,26 @@ export function PackageCard({ pkg }: PackageCardProps) {
           </Link>
         </h3>
 
+        {highlightLine && (
+          <p className="hl" title={highlightLine}>
+            {highlightLine}
+          </p>
+        )}
+
         <div className="row">
-          <small>
-            <b>{pkg.nights > 0 ? `${pkg.nights} nights` : 'Flexible dates'}</b>
-            Hotel &amp; transfers
-          </small>
+          {onOpenInquiry ? (
+            <button
+              type="button"
+              onClick={() => onOpenInquiry(pkg.destinationName, `Enquire: ${pkg.title}`)}
+              className="btn-enq"
+            >
+              Enquire Now
+            </button>
+          ) : (
+            <Link className="btn-enq" to={`${detailUrl}#quick-enquire`}>
+              Enquire Now
+            </Link>
+          )}
           <Link className="btn-o" to={detailUrl}>
             View Details
           </Link>

@@ -225,10 +225,12 @@ export function HomePage({ onOpenInquiry }: HomePageProps) {
 
   const filteredItineraries = useMemo(() => {
     const b = BUDGET_CHIPS.find((x) => x.id === selectedBudget) || BUDGET_CHIPS[0];
-    const matches = PACKAGES.filter(
-      (p) => p.startingPrice >= b.min && p.startingPrice < b.max && (!selectedWho || p.who === selectedWho)
+    return PACKAGES.filter(
+      (p) =>
+        p.startingPrice >= b.min &&
+        p.startingPrice < b.max &&
+        (!selectedWho || p.who === selectedWho || p.styles.includes(selectedWho))
     );
-    return matches.length > 0 ? matches : PACKAGES;
   }, [selectedBudget, selectedWho]);
 
   const internationalDests = useMemo(
@@ -536,10 +538,11 @@ export function HomePage({ onOpenInquiry }: HomePageProps) {
                             className="w-full flex items-center justify-between gap-2.5 rounded-xl p-2 hover:bg-[#FFF8F0] text-left cursor-pointer"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <img
+                              <DestinationVisual
                                 src={d.image}
-                                alt=""
+                                alt={d.name}
                                 className="h-10 w-10 rounded-lg object-cover shrink-0"
+                                eager
                               />
                               <div className="min-w-0">
                                 <div className="text-xs font-extrabold text-[#2B2B2B] flex items-center gap-1.5">
@@ -997,11 +1000,47 @@ export function HomePage({ onOpenInquiry }: HomePageProps) {
               </div>
             </div>
 
-            <div ref={itrRailRef} className="rail asap-itr">
-              {filteredItineraries.map((pkg) => (
-                <PackageCard key={pkg.slug} pkg={pkg} />
-              ))}
-            </div>
+            {filteredItineraries.length === 0 ? (
+              <div className="rounded-[22px] border border-[#EFE4D7] bg-[#FFF8F0] p-8 text-center space-y-3">
+                <h3 className="font-display font-bold text-2xl text-[#2B2B2B]">
+                  No sample itineraries match that exact filter combination
+                </h3>
+                <p className="text-xs sm:text-sm text-[#6B6F78] max-w-md mx-auto">
+                  Try viewing all itineraries or ask our New Delhi travel desk to curate a bespoke package in this
+                  budget bracket.
+                </p>
+                <div className="flex flex-wrap justify-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedBudget('all');
+                      setSelectedWho('');
+                    }}
+                    className="btn-o"
+                  >
+                    Show All Itineraries
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenInquiry('Custom Holiday', 'Custom Budget Package Quote')}
+                    className="btn-enq"
+                  >
+                    Enquire Now
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div ref={itrRailRef} className="rail asap-itr">
+                  {filteredItineraries.map((pkg) => (
+                    <PackageCard key={pkg.slug} pkg={pkg} onOpenInquiry={onOpenInquiry} />
+                  ))}
+                </div>
+                <p className="mt-1 text-[11px] text-[#6B6F78]">
+                  * Representative starting prices &amp; seasonal offers (demo catalog) — live fares confirmed on request.
+                </p>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -1151,7 +1190,7 @@ export function HomePage({ onOpenInquiry }: HomePageProps) {
 
             {/* Review Cards Rail */}
             <div className="min-w-0 flex flex-col justify-between">
-              <div ref={grevRailRef} className="rail" style={{ gridAutoColumns: 'calc((100% - 16px) / 2)' }}>
+              <div ref={grevRailRef} className="rail asap-grev">
                 {GOOGLE_REVIEWS.map((r) => (
                   <article
                     key={r.id}
@@ -1182,23 +1221,28 @@ export function HomePage({ onOpenInquiry }: HomePageProps) {
                 ))}
               </div>
 
-              <div className="flex items-center justify-end gap-2 mt-4">
-                <button
-                  type="button"
-                  aria-label="Previous reviews"
-                  onClick={() => scrollRail(grevRailRef, -1)}
-                  className="h-9 w-9 rounded-full border border-white/30 bg-white/10 text-white grid place-items-center hover:bg-[#FF8000] hover:border-[#FF8000] cursor-pointer"
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next reviews"
-                  onClick={() => scrollRail(grevRailRef, 1)}
-                  className="h-9 w-9 rounded-full border border-white/30 bg-white/10 text-white grid place-items-center hover:bg-[#FF8000] hover:border-[#FF8000] cursor-pointer"
-                >
-                  ›
-                </button>
+              <div className="flex items-center justify-between gap-2 mt-4">
+                <span className="text-[11px] text-white/60">
+                  * Representative customer review excerpts (demo display)
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Previous reviews"
+                    onClick={() => scrollRail(grevRailRef, -1)}
+                    className="h-9 w-9 rounded-full border border-white/30 bg-white/10 text-white grid place-items-center hover:bg-[#FF8000] hover:border-[#FF8000] cursor-pointer"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next reviews"
+                    onClick={() => scrollRail(grevRailRef, 1)}
+                    className="h-9 w-9 rounded-full border border-white/30 bg-white/10 text-white grid place-items-center hover:bg-[#FF8000] hover:border-[#FF8000] cursor-pointer"
+                  >
+                    ›
+                  </button>
+                </div>
               </div>
             </div>
           </div>

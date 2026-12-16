@@ -9,6 +9,8 @@ export interface PlanWizardPreset {
   adults?: number;
   children?: number;
   occasion?: string;
+  hotelTier?: string;
+  packageTitle?: string;
 }
 
 interface PlanTripWizardProps {
@@ -38,12 +40,14 @@ export function PlanTripWizard({ preset, onClose, isModal = false }: PlanTripWiz
   const [adults, setAdults] = useState(preset?.adults ?? 2);
   const [children, setChildren] = useState(preset?.children ?? 0);
   const [budget, setBudget] = useState('₹50K – ₹1L');
-  const [hotelTier, setHotelTier] = useState('4 Star');
+  const [hotelTier, setHotelTier] = useState(preset?.hotelTier || '4 Star');
   const [departureCity, setDepartureCity] = useState('New Delhi');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [whatsappOptIn, setWhatsappOptIn] = useState(true);
-  const [notes, setNotes] = useState('');
+  const [notes, setNotes] = useState(
+    preset?.packageTitle ? `Customising itinerary: ${preset.packageTitle}` : ''
+  );
 
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -55,6 +59,8 @@ export function PlanTripWizard({ preset, onClose, isModal = false }: PlanTripWiz
     if (preset?.adults) setAdults(preset.adults);
     if (typeof preset?.children === 'number') setChildren(preset.children);
     if (preset?.occasion) setTripKind(preset.occasion);
+    if (preset?.hotelTier) setHotelTier(preset.hotelTier);
+    if (preset?.packageTitle) setNotes(`Customising itinerary: ${preset.packageTitle}`);
   }, [preset]);
 
   const months = useMemo(() => getNext12Months(), []);

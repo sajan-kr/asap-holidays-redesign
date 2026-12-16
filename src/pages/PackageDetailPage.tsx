@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { PACKAGES, formatINR } from '../data/travelData';
 import { DestinationVisual } from '../components/DestinationVisual';
 import { PackageCard } from '../components/PackageCard';
+import { saveTripRecord } from '../utils/tripsStorage';
 
 interface PackageDetailPageProps {
   onOpenInquiry: (destination?: string, title?: string) => void;
@@ -43,9 +44,21 @@ export function PackageDetailPage({ onOpenInquiry }: PackageDetailPageProps) {
   const [openDays, setOpenDays] = useState<number[]>([1, 2]);
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
 
+  const [eqName, setEqName] = useState('');
+  const [eqPhone, setEqPhone] = useState('');
+  const [eqEmail, setEqEmail] = useState('');
+  const [eqMonth, setEqMonth] = useState('Flexible');
+  const [eqNotes, setEqNotes] = useState('');
+  const [eqState, setEqState] = useState<{
+    type: 'idle' | 'loading' | 'error' | 'success';
+    msg?: string;
+    refId?: string;
+  }>({ type: 'idle' });
+
   useEffect(() => {
     setActivePhotoIdx(0);
     setOpenDays([1, 2]);
+    setEqState({ type: 'idle' });
   }, [pkg?.slug]);
 
   if (!pkg) {
@@ -89,6 +102,64 @@ export function PackageDetailPage({ onOpenInquiry }: PackageDetailPageProps) {
     setOpenDays((prev) =>
       prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]
     );
+  };
+
+  const handleInlineEnquiry = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (eqName.trim().length < 2) {
+      setEqState({ type: 'error', msg: 'Please enter your full name.' });
+      return;
+    }
+    if (eqPhone.replace(/\D/g, '').length < 8) {
+      setEqState({ type: 'error', msg: 'Please enter a valid 10-digit mobile / WhatsApp number.' });
+      return;
+    }
+    setEqState({ type: 'loading' });
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: eqName.trim(),
+          phone: eqPhone.trim(),
+          email: eqEmail.trim(),
+          destination: pkg.destinationName,
+          type: 'package-detail-booking-enquiry',
+          details: {
+            packageSlug: pkg.slug,
+            packageTitle: pkg.title,
+            hotelTier: TIER_LABELS[tier].name,
+            adults,
+            children,
+            estimatedTotalINR: totalEstimate,
+            preferredMonth: eqMonth,
+            notes: eqNotes.trim(),
+          },
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setEqState({ type: 'error', msg: data.error || 'Could not submit inquiry. Please retry.' });
+      } else {
+        saveTripRecord({
+          referenceId: data.referenceId,
+          destination: pkg.destinationName,
+          type: `Package Booking Inquiry (${pkg.durationLabel})`,
+          submittedAt: data.submittedAt || new Date().toISOString(),
+          name: eqName.trim(),
+          phone: eqPhone.trim(),
+          email: eqEmail.trim(),
+          month: eqMonth,
+          duration: pkg.durationLabel,
+          travellers: `${adults} Adults${children ? `, ${children} Children` : ''}`,
+          hotelTier: TIER_LABELS[tier].name,
+          notes: eqNotes.trim() || pkg.title,
+        });
+        setEqState({ type: 'success', refId: data.referenceId });
+      }
+    } catch {
+      setEqState({ type: 'error', msg: 'Network error. Please retry or call +91-11-40014001.' });
+    }
   };
 
   return (
@@ -343,6 +414,108 @@ export function PackageDetailPage({ onOpenInquiry }: PackageDetailPageProps) {
                 </ul>
               </section>
             )}
+
+            {/* Inline Quick Booking & Custom Quote Form */}
+            <section
+              id="quick-enquire"
+              className="rounded-[22px] border border-[#EFE0CF] bg-[#FFF8F0] p-6 sm:p-7"
+            >
+              <span className="asap-kick">Book or Customise This Itinerary</span>
+              <h2 className="font-display font-bold text-2xl text-[#2B2B2B]">
+                Request Confirmed Quote for {pkg.destinationName}
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm text-[#6B6F78]">
+                Selected configuration: <strong className="text-[#2B2B2B]">{TIER_LABELS[tier].name}</strong> ·{' '}
+                <strong className="text-[#2B2B2B]">
+                  {adults} Adults{children ? `, ${children} Children` : ''}
+                </strong>{' '}
+                · Estimated <strong className="text-[#E46F00] tabular-nums">{formatINR(totalEstimate)}</strong>
+              </p>
+
+              {eqState.type === 'success' ? (
+                <div className="mt-4 rounded-2xl bg-white border border-[#EFE4D7] p-6 text-center space-y-2.5">
+                  <div className="mx-auto h-10 w-10 rounded-full bg-emerald-100 text-emerald-700 grid place-items-center font-bold">
+                    ✓
+                  </div>
+                  <h3 className="font-display font-bold text-xl text-[#2B2B2B]">Package Inquiry Confirmed!</h3>
+                  <p className="text-xs sm:text-sm text-[#6B6F78]">
+                    Reference ID: <strong className="text-[#E46F00] tabular-nums">{eqState.refId}</strong>. Our{' '}
+                    {pkg.destinationName} desk will confirm room &amp; flight availability on{' '}
+                    <strong>{eqPhone}</strong>.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setEqState({ type: 'idle' })}
+                    className="btn-enq mt-1"
+                  >
+                    Send Another Enquiry
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleInlineEnquiry} noValidate className="mt-4 space-y-3">
+                  {eqState.type === 'error' && (
+                    <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-red-700">
+                      {eqState.msg}
+                    </div>
+                  )}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      type="text"
+                      required
+                      value={eqName}
+                      onChange={(e) => setEqName(e.target.value)}
+                      placeholder="Full Name *"
+                      className="rounded-xl border border-[#E9E6E2] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#FF8000]"
+                    />
+                    <input
+                      type="tel"
+                      required
+                      value={eqPhone}
+                      onChange={(e) => setEqPhone(e.target.value)}
+                      placeholder="Mobile / WhatsApp (+91) *"
+                      className="rounded-xl border border-[#E9E6E2] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#FF8000]"
+                    />
+                    <input
+                      type="email"
+                      value={eqEmail}
+                      onChange={(e) => setEqEmail(e.target.value)}
+                      placeholder="Email Address (optional)"
+                      className="rounded-xl border border-[#E9E6E2] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#FF8000]"
+                    />
+                    <select
+                      value={eqMonth}
+                      onChange={(e) => setEqMonth(e.target.value)}
+                      aria-label="Preferred travel window"
+                      className="rounded-xl border border-[#E9E6E2] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#FF8000]"
+                    >
+                      <option value="Flexible">Preferred Dates: Flexible</option>
+                      <option value="This Month">Within 30 Days</option>
+                      <option value="Next 2–3 Months">Next 2–3 Months</option>
+                      <option value="3–6 Months Ahead">3–6 Months Ahead</option>
+                    </select>
+                  </div>
+                  <textarea
+                    rows={2}
+                    value={eqNotes}
+                    onChange={(e) => setEqNotes(e.target.value)}
+                    placeholder="Departure city, flight preference, room upgrades, or dietary notes..."
+                    className="w-full rounded-xl border border-[#E9E6E2] bg-white px-3.5 py-2 text-sm outline-none focus:border-[#FF8000]"
+                  />
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-[11px] text-[#6B6F78]">
+                      Sample prices shown — exact airfare &amp; hotel availability confirmed before payment.
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={eqState.type === 'loading'}
+                      className="btn-o disabled:opacity-60"
+                    >
+                      {eqState.type === 'loading' ? 'Sending...' : 'Request Quote / Book Token'}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </section>
           </div>
 
           {/* Right 4 Cols Sticky Price & Customizer Card */}
@@ -479,7 +652,7 @@ export function PackageDetailPage({ onOpenInquiry }: PackageDetailPageProps) {
                 </a>
               </div>
               <p className="mt-3 text-center text-[11px] text-[#6B6F78]">
-                Reserve Now, Pay Later · Balance adjusted on final booking.
+                Indicative sample rate (demo) · Reserve Now, Pay Later · Balance adjusted on final booking.
               </p>
             </div>
           </aside>
@@ -500,7 +673,7 @@ export function PackageDetailPage({ onOpenInquiry }: PackageDetailPageProps) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {relatedPackages.map((rel) => (
-              <PackageCard key={rel.slug} pkg={rel} />
+              <PackageCard key={rel.slug} pkg={rel} onOpenInquiry={onOpenInquiry} />
             ))}
           </div>
         </section>
