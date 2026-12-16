@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DESTINATIONS } from '../data/travelData';
 import { BrandWordmark, IataLogo } from './Header';
+import logo from "../assets/images/logo.png";
 
 export function Footer() {
   const [tab, setTab] = useState<'int' | 'dom' | 'hon'>('int');
@@ -64,9 +65,13 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 pb-6 border-b border-white/10">
           {/* Column 1: Brand + IATA + Rating */}
           <div className="lg:col-span-4 space-y-3">
-            <Link to="/" aria-label="ASAP Holidays home" className="shrink-0">
+            <Link
+              to="/"
+              aria-label="ASAP Holidays home"
+              className="shrink-0"
+            >
               <img
-                src="/src/assets/images/logo.png"
+                src={logo}
                 alt="ASAP Holidays"
                 className="h-12 w-auto object-contain"
               />
