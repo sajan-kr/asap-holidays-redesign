@@ -143,7 +143,9 @@ import imgAustralia from '../assets/images/dest_australia_sydney_harbour_1797430
 import imgGeorgia from '../assets/images/dest_georgia_kazbegi_mountains_1797430616204.jpg';
 import imgAzerbaijan from '../assets/images/dest_azerbaijan_baku_towers_1797430618523.jpg';
 import imgNepal from '../assets/images/dest_nepal_pokhara_himalayas_1797430613930.jpg';
+import heroVideo from '../assets/videos/asap_hero_travel.mp4';
 
+export const HERO_VIDEO = heroVideo;
 export const IMG_BALI = imgBali;
 export const IMG_KASHMIR = imgKashmir;
 export const IMG_MALDIVES = imgMaldives;

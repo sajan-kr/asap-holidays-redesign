@@ -101,7 +101,7 @@ export function FlightsPage() {
   return (
     <div className="bg-[#FFF8F0] min-h-screen pb-16">
       <section className="bg-[#1E1915] text-white border-b border-white/10">
-        <div className="wrap py-10">
+        <div className="wrap py-7 sm:py-8">
           <div className="text-xs text-white/70">
             <Link to="/" className="hover:text-[#FFB066]">
               Home
@@ -197,14 +197,14 @@ export function FlightsPage() {
             )}
 
             {/* Route & Dates */}
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
               <div className="md:col-span-5">
                 <label className="block text-xs font-bold text-[#6B6F78] mb-1.5">From</label>
                 <input
                   list="airports-list"
                   value={origin}
                   onChange={(e) => setOrigin(e.target.value)}
-                  className="w-full rounded-xl border border-[#E9E6E2] px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#FF8000]"
+                  className="w-full h-11 rounded-xl border border-[#E9E6E2] px-3.5 text-sm font-semibold outline-none focus:border-[#FF8000]"
                 />
               </div>
               <div className="md:col-span-2 flex justify-center">
@@ -223,7 +223,7 @@ export function FlightsPage() {
                   list="airports-list"
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
-                  className="w-full rounded-xl border border-[#E9E6E2] px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-[#FF8000]"
+                  className="w-full h-11 rounded-xl border border-[#E9E6E2] px-3.5 text-sm font-semibold outline-none focus:border-[#FF8000]"
                 />
               </div>
               <datalist id="airports-list">
@@ -233,14 +233,14 @@ export function FlightsPage() {
               </datalist>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               <div>
                 <label className="block text-xs font-bold text-[#6B6F78] mb-1.5">Departure Date</label>
                 <input
                   type="date"
                   value={departDate}
                   onChange={(e) => setDepartDate(e.target.value)}
-                  className="w-full rounded-xl border border-[#E9E6E2] px-3.5 py-2.5 text-sm outline-none focus:border-[#FF8000]"
+                  className="w-full h-11 rounded-xl border border-[#E9E6E2] px-3.5 text-sm outline-none focus:border-[#FF8000]"
                 />
               </div>
               <div>
@@ -250,7 +250,7 @@ export function FlightsPage() {
                   disabled={tripType === 'One-Way'}
                   value={tripType === 'One-Way' ? '' : returnDate}
                   onChange={(e) => setReturnDate(e.target.value)}
-                  className="w-full rounded-xl border border-[#E9E6E2] px-3.5 py-2.5 text-sm outline-none focus:border-[#FF8000] disabled:bg-[#F7F4F0] disabled:text-[#9CA3AF]"
+                  className="w-full h-11 rounded-xl border border-[#E9E6E2] px-3.5 text-sm outline-none focus:border-[#FF8000] disabled:bg-[#F7F4F0] disabled:text-[#9CA3AF]"
                 />
               </div>
               <div>
@@ -258,7 +258,7 @@ export function FlightsPage() {
                 <select
                   value={passengers}
                   onChange={(e) => setPassengers(e.target.value)}
-                  className="w-full rounded-xl border border-[#E9E6E2] px-3.5 py-2.5 text-sm bg-white outline-none focus:border-[#FF8000]"
+                  className="w-full h-11 rounded-xl border border-[#E9E6E2] px-3.5 text-sm bg-white outline-none focus:border-[#FF8000]"
                 >
                   <option>1 Adult</option>
                   <option>2 Adults</option>
@@ -271,7 +271,7 @@ export function FlightsPage() {
                 <select
                   value={cabin}
                   onChange={(e) => setCabin(e.target.value)}
-                  className="w-full rounded-xl border border-[#E9E6E2] px-3.5 py-2.5 text-sm bg-white outline-none focus:border-[#FF8000]"
+                  className="w-full h-11 rounded-xl border border-[#E9E6E2] px-3.5 text-sm bg-white outline-none focus:border-[#FF8000]"
                 >
                   <option>Economy</option>
                   <option>Premium Economy</option>
@@ -281,7 +281,7 @@ export function FlightsPage() {
             </div>
 
             {/* Contact row */}
-            <div className="mt-6 pt-5 border-t border-[#F2E6D8] grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="mt-5 pt-5 border-t border-[#F2E6D8] grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <div>
                 <label className="block text-xs font-bold text-[#6B6F78] mb-1.5">Full Name *</label>
                 <input
@@ -290,7 +290,7 @@ export function FlightsPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Passenger / contact name"
-                  className="w-full rounded-xl border border-[#E9E6E2] px-3.5 py-2.5 text-sm outline-none focus:border-[#FF8000]"
+                  className="w-full h-11 rounded-xl border border-[#E9E6E2] px-3.5 text-sm outline-none focus:border-[#FF8000]"
                 />
               </div>
               <div>
@@ -301,7 +301,7 @@ export function FlightsPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98100 00000"
-                  className="w-full rounded-xl border border-[#E9E6E2] px-3.5 py-2.5 text-sm outline-none focus:border-[#FF8000]"
+                  className="w-full h-11 rounded-xl border border-[#E9E6E2] px-3.5 text-sm outline-none focus:border-[#FF8000]"
                 />
               </div>
               <div>
@@ -311,7 +311,7 @@ export function FlightsPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-[#E9E6E2] px-3.5 py-2.5 text-sm outline-none focus:border-[#FF8000]"
+                  className="w-full h-11 rounded-xl border border-[#E9E6E2] px-3.5 text-sm outline-none focus:border-[#FF8000]"
                 />
               </div>
             </div>

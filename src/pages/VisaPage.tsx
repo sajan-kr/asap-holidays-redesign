@@ -14,7 +14,7 @@ export function VisaPage({ onOpenInquiry }: VisaPageProps) {
   return (
     <div className="bg-[#FFFDFB] min-h-screen pb-16">
       <section className="bg-[#1E1915] text-white border-b border-white/10">
-        <div className="wrap py-10">
+        <div className="wrap py-7 sm:py-8">
           <div className="text-xs text-white/70">
             <Link to="/" className="hover:text-[#FFB066]">
               Home

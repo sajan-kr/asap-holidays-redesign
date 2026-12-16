@@ -96,7 +96,7 @@ export function PackageDetailPage({ onOpenInquiry }: PackageDetailPageProps) {
   const totalEstimate =
     perPersonEstimate * adults + Math.round(perPersonEstimate * 0.65) * children;
 
-  const relatedPackages = PACKAGES.filter((p) => p.slug !== pkg.slug).slice(0, 3);
+  const relatedPackages = PACKAGES.filter((p) => p.slug !== pkg.slug).slice(0, 4);
 
   const toggleDay = (day: number) => {
     setOpenDays((prev) =>
@@ -166,7 +166,7 @@ export function PackageDetailPage({ onOpenInquiry }: PackageDetailPageProps) {
     <div className="bg-[#FFFDFB] pb-16">
       {/* Dark Header / Breadcrumb Banner */}
       <section className="bg-[#1E1915] text-white border-b border-white/10">
-        <div className="wrap py-8 sm:py-10">
+        <div className="wrap py-7 sm:py-8">
           <nav
             aria-label="Breadcrumb"
             className="text-xs text-white/70 flex flex-wrap items-center gap-1.5"
@@ -519,7 +519,7 @@ export function PackageDetailPage({ onOpenInquiry }: PackageDetailPageProps) {
           </div>
 
           {/* Right 4 Cols Sticky Price & Customizer Card */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28">
+          <aside className="lg:col-span-4 lg:sticky lg:top-24">
             <div className="rounded-[24px] border border-[#EFE4D7] bg-white p-6 shadow-[0_18px_36px_-22px_rgba(90,45,10,0.45)]">
               <div className="text-xs font-bold uppercase tracking-wider text-[#E46F00]">
                 {TIER_LABELS[tier].name}
@@ -671,7 +671,7 @@ export function PackageDetailPage({ onOpenInquiry }: PackageDetailPageProps) {
               View all packages →
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {relatedPackages.map((rel) => (
               <PackageCard key={rel.slug} pkg={rel} onOpenInquiry={onOpenInquiry} />
             ))}

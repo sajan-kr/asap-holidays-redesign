@@ -134,7 +134,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
 
   const sameRegionPackages = useMemo(() => {
     if (!activeDest) return [];
-    return PACKAGES.filter((p) => p.region === activeDest.region && p.destinationSlug !== activeDest.slug).slice(0, 3);
+    return PACKAGES.filter((p) => p.region === activeDest.region && p.destinationSlug !== activeDest.slug).slice(0, 4);
   }, [activeDest]);
 
   const pageHero = useMemo(() => {
@@ -223,7 +223,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
               'linear-gradient(100deg, rgba(24,18,14,0.96) 0%, rgba(30,25,21,0.88) 55%, rgba(30,25,21,0.72) 100%)',
           }}
         />
-        <div className="relative z-10 wrap py-10 md:py-12">
+        <div className="relative z-10 wrap py-7 sm:py-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="text-xs text-white/70 flex flex-wrap items-center gap-1.5">
             <Link to="/" className="hover:text-[#FFB066]">
@@ -372,7 +372,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
       </div>
 
       {/* Sticky Jump Navigation (.jn) */}
-      <div className="sticky top-[96px] lg:top-[97px] z-30 bg-white/95 backdrop-blur-md border-b border-[#EFE4D7]">
+      <div className="sticky top-[84px] z-30 bg-white/95 backdrop-blur-md border-b border-[#EFE4D7]">
         <div className="wrap h-11 flex items-center gap-5 overflow-x-auto text-xs font-bold text-[#6B6F78] no-scrollbar">
           <a href="#pkg-results" className="text-[#E46F00] whitespace-nowrap">
             Packages ({filteredPackages.length})
@@ -438,12 +438,12 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[265px_1fr] gap-7 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[248px_1fr] gap-6 items-start">
           {/* Left Filter Sidebar */}
           <aside
             className={`${
               mobileFiltersOpen ? 'block' : 'hidden'
-            } lg:block rounded-[20px] border border-[#EFE4D7] bg-white p-5 space-y-5 lg:sticky lg:top-[152px]`}
+            } lg:block rounded-2xl border border-[#EFE4D7] bg-white p-4 space-y-4 lg:sticky lg:top-[138px]`}
           >
             <div className="flex items-center justify-between border-b border-[#F2E6D8] pb-3">
               <h2 className="font-display font-bold text-lg text-[#2B2B2B]">Refine Holidays</h2>
@@ -652,7 +652,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {filteredPackages.map((pkg) => (
                   <PackageCard key={pkg.slug} pkg={pkg} onOpenInquiry={onOpenInquiry} />
                 ))}
@@ -665,7 +665,7 @@ export function PackagesPage({ mode = 'all', onOpenInquiry }: PackagesPageProps)
                 <h3 className="asap-ttl text-xl mb-4">
                   Popular {activeDest.region === 'Domestic' ? 'India' : 'International'} Alternatives
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {sameRegionPackages.map((pkg) => (
                     <PackageCard key={pkg.slug} pkg={pkg} onOpenInquiry={onOpenInquiry} />
                   ))}

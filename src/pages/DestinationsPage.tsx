@@ -43,7 +43,7 @@ export function DestinationsPage({ onOpenInquiry }: DestinationsPageProps) {
     return (
       <div className="bg-[#FFFDFB] pb-16">
         <section className="bg-[#1E1915] text-white">
-          <div className="wrap py-10">
+          <div className="wrap py-7 sm:py-8">
             <div className="text-xs text-white/70">
               <Link to="/" className="hover:text-[#FFB066]">
                 Home
@@ -124,7 +124,7 @@ export function DestinationsPage({ onOpenInquiry }: DestinationsPageProps) {
               {relatedPackages.length > 0 ? `${dest.name} Holiday Packages` : `Build Your ${dest.name} Itinerary`}
             </h2>
             {relatedPackages.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {relatedPackages.map((pkg) => (
                   <PackageCard key={pkg.slug} pkg={pkg} onOpenInquiry={onOpenInquiry} />
                 ))}
@@ -156,7 +156,7 @@ export function DestinationsPage({ onOpenInquiry }: DestinationsPageProps) {
   return (
     <div className="bg-[#FFFDFB] min-h-screen pb-16">
       <section className="bg-[#1E1915] text-white border-b border-white/10">
-        <div className="wrap py-10">
+        <div className="wrap py-7 sm:py-8">
           <div className="text-xs text-white/70">
             <Link to="/" className="hover:text-[#FFB066]">
               Home
@@ -167,7 +167,7 @@ export function DestinationsPage({ onOpenInquiry }: DestinationsPageProps) {
           <div className="mt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FFB066]">
-                26+ Curated Regions
+                19 Curated Regions
               </span>
               <h1 className="mt-1 font-display font-bold text-3xl sm:text-4xl text-white">
                 Explore All Destinations
@@ -194,8 +194,8 @@ export function DestinationsPage({ onOpenInquiry }: DestinationsPageProps) {
         </div>
       </section>
 
-      <div className="wrap pt-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="wrap pt-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {visibleDestinations.map((dest) => (
             <Link
               key={dest.slug}

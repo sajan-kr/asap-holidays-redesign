@@ -22,7 +22,7 @@ const MENU1: Array<{ label: string; to: string; tag?: 'TRENDING' | 'HONEYMOON' |
   { label: 'Georgia', to: '/georgia-tour-packages' },
   { label: 'Azerbaijan', to: '/azerbaijan-tour-packages' },
   { label: 'Goa', to: '/goa-tour-packages' },
-  { label: 'Explore 26+ Destinations →', to: '/destinations' },
+  { label: 'Explore All Destinations →', to: '/destinations' },
 ];
 
 const MENU2: Array<{ label: string; to: string; tag?: 'TRENDING' | 'HONEYMOON' | 'SEASON' | 'POPULAR' | 'NEW' | 'YATRA' }> = [
@@ -75,19 +75,14 @@ export function IataLogo({ className = 'h-[17px] w-auto block' }: { className?: 
 
 export function BrandWordmark({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#FF9A2E] via-[#FF8000] to-[#E46F00] text-white shadow-[0_6px_16px_-4px_rgba(255,128,0,0.65)] shrink-0">
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+    <span className={`inline-flex items-center gap-2 select-none whitespace-nowrap shrink-0 ${className}`}>
+      <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#FF9A2E] via-[#FF8000] to-[#E46F00] text-white shadow-[0_4px_12px_-4px_rgba(255,128,0,0.6)] shrink-0">
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3 17l18-10-4 14-5.5-4.5L7 19l1-5.5L3 17z" />
         </svg>
       </span>
-      <span className="leading-none">
-        <span className="block font-extrabold tracking-tight text-[19px] text-white">
-          ASAP <span className="text-[#FF8000]">HOLIDAYS</span>
-        </span>
-        <span className="block text-[9.5px] font-semibold tracking-[0.14em] uppercase text-white/75 mt-0.5">
-          VMS Travel Tech Pvt. Ltd.
-        </span>
+      <span className="font-extrabold tracking-tight text-[18px] leading-none text-white">
+        ASAP <span className="text-[#FF8000]">HOLIDAYS</span>
       </span>
     </span>
   );
@@ -143,7 +138,7 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
       return;
     }
     const onScroll = () => {
-      setStickyVisible(window.scrollY > window.innerHeight * 0.68);
+      setStickyVisible(window.scrollY > 460);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -176,75 +171,64 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
       <header
         className={`w-full z-40 transition-colors ${
           isHome
-            ? 'absolute top-0 left-0 right-0 bg-gradient-to-b from-black/75 via-black/40 to-transparent text-white'
+            ? 'sticky top-0 bg-[#1B1714]/95 backdrop-blur-md text-white border-b border-white/10'
             : 'sticky top-0 bg-[#1B1714] text-white border-b border-white/10'
         }`}
       >
         {/* Top Utility Strip (.hx-strip) */}
-        <div className="border-b border-white/10 bg-black/35 text-[11.5px] text-white/85">
-          <div className="wrap h-8 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 sm:gap-4 min-w-0 truncate">
+        <div className="border-b border-white/10 bg-black/30 text-[11px] text-white/85">
+          <div className="wrap h-7 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0 truncate">
               <a
                 href="tel:+911140014001"
                 className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#FFB066] transition-colors shrink-0 tabular-nums"
               >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
                   <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
                 </svg>
                 +91-11-40014001
               </a>
-              <span className="hidden sm:inline-block h-3 w-px bg-white/20" />
+              <span className="hidden sm:inline-block h-2.5 w-px bg-white/20" />
               <a
                 href="https://wa.me/919205129996?text=Hi%20I%20am%20looking%20for%20tour%20package"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center gap-1.5 font-semibold text-[#5EE88E] hover:text-white transition-colors shrink-0 tabular-nums"
               >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
-                  <path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z" />
-                </svg>
                 WhatsApp +91-9205129996
               </a>
-              <span className="hidden md:inline-block h-3 w-px bg-white/20" />
+              <span className="hidden md:inline-block h-2.5 w-px bg-white/20" />
               <a
                 href="mailto:web@asapholidays.com"
-                className="hidden md:inline-flex items-center gap-1.5 text-white/80 hover:text-white transition-colors shrink-0"
+                className="hidden md:inline-flex items-center gap-1 text-white/80 hover:text-white transition-colors shrink-0"
               >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m4 7 8 6 8-6" />
-                </svg>
                 web@asapholidays.com
               </a>
             </div>
 
-            <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <div className="hidden lg:flex items-center gap-2.5 shrink-0">
               <span className="inline-flex items-center gap-1.5">
                 <span className="grid place-items-center bg-white rounded px-1.5 py-0.5">
-                  <IataLogo className="h-[13px] w-auto block" />
+                  <IataLogo className="h-[11px] w-auto block" />
                 </span>
-                <span className="font-semibold text-white">IATA Accredited Company</span>
+                <span className="font-semibold text-white/95">IATA Accredited</span>
               </span>
-              <span className="h-3 w-px bg-white/20" />
-              <span className="text-white/85">
-                <span className="text-[#FF8000] mr-1">✦</span>
-                Trusted by travellers · <b className="text-white">Best Tour &amp; Travel Agency in Delhi</b>
-                <span className="text-[#FF8000] ml-1">✦</span>
-              </span>
+              <span className="h-2.5 w-px bg-white/20" />
+              <span className="text-white/75">New Delhi · Customised Holidays Since 2016</span>
             </div>
           </div>
         </div>
 
         {/* Main Header Row */}
-        <div className="wrap h-16 flex items-center justify-between gap-3">
+        <div className="wrap h-14 flex items-center justify-between gap-4">
           <Link to="/" aria-label="ASAP Holidays home" className="shrink-0">
             <BrandWordmark />
           </Link>
 
-          {/* Center Glass Capsule (.hx-cap) */}
+          {/* Center Navigation */}
           <div
             ref={navCapRef}
-            className="hidden lg:flex items-center gap-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-1.5 py-1 relative"
+            className="hidden lg:flex items-center gap-1 relative"
           >
             {/* Explore Destinations */}
             <div className="relative">
@@ -252,43 +236,43 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
                 type="button"
                 aria-expanded={openMenu === 'm1'}
                 onClick={() => setOpenMenu((prev) => (prev === 'm1' ? null : 'm1'))}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
-                  openMenu === 'm1' ? 'bg-white text-[#21242C]' : 'text-white/95 hover:bg-white/10'
+                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  openMenu === 'm1' ? 'bg-white text-[#21242C]' : 'text-white/95 hover:text-[#FFB066]'
                 }`}
               >
-                Explore Destinations
+                Destinations
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
 
               {openMenu === 'm1' && (
-                <div className="absolute left-0 top-full mt-3 w-[640px] rounded-2xl bg-white text-[#21242C] p-5 shadow-2xl border border-[#EFE4D7] z-50">
-                  <div className="flex items-center justify-between border-b border-[#EFE4D7] pb-2.5 mb-3">
-                    <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#E46F00]">
-                      Popular Destinations
+                <div className="absolute left-0 top-full mt-2.5 w-[590px] rounded-xl bg-white text-[#21242C] p-4 shadow-2xl border border-[#EFE4D7] z-50">
+                  <div className="flex items-center justify-between border-b border-[#EFE4D7] pb-2 mb-2.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E46F00]">
+                      Explore Destinations
                     </span>
                     <Link
                       to="/destinations"
                       onClick={() => setOpenMenu(null)}
                       className="text-xs font-bold text-[#E46F00] hover:underline"
                     >
-                      View all 26+ destinations →
+                      View all 19 destinations →
                     </Link>
                   </div>
-                  <div className="grid grid-cols-3 gap-x-4 gap-y-1.5">
+                  <div className="grid grid-cols-3 gap-x-3 gap-y-1">
                     {MENU1.map((item) => (
                       <Link
                         key={item.label}
                         to={item.to}
                         onClick={() => setOpenMenu(null)}
-                        className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] font-semibold transition-colors hover:bg-[#FFF5EB] hover:text-[#E46F00] ${
+                        className={`flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-semibold transition-colors hover:bg-[#FFF5EB] hover:text-[#E46F00] ${
                           item.to === '/destinations' ? 'text-[#E46F00] font-bold col-span-2' : 'text-[#2B2B2B]'
                         }`}
                       >
-                        <span>{item.label}</span>
+                        <span className="truncate">{item.label}</span>
                         {item.tag && (
-                          <span className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold tracking-wider ${TAG_COLORS[item.tag]}`}>
+                          <span className={`px-1.5 py-0.5 rounded text-[8.5px] font-extrabold tracking-wider ${TAG_COLORS[item.tag]}`}>
                             {item.tag}
                           </span>
                         )}
@@ -305,20 +289,20 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
                 type="button"
                 aria-expanded={openMenu === 'm2'}
                 onClick={() => setOpenMenu((prev) => (prev === 'm2' ? null : 'm2'))}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
-                  openMenu === 'm2' ? 'bg-white text-[#21242C]' : 'text-white/95 hover:bg-white/10'
+                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  openMenu === 'm2' ? 'bg-white text-[#21242C]' : 'text-white/95 hover:text-[#FFB066]'
                 }`}
               >
-                Holiday Tour Packages
+                Holiday Packages
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
 
               {openMenu === 'm2' && (
-                <div className="absolute left-0 top-full mt-3 w-[670px] rounded-2xl bg-white text-[#21242C] p-5 shadow-2xl border border-[#EFE4D7] z-50">
-                  <div className="flex items-center justify-between border-b border-[#EFE4D7] pb-2.5 mb-3">
-                    <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#E46F00]">
+                <div className="absolute left-0 top-full mt-2.5 w-[620px] rounded-xl bg-white text-[#21242C] p-4 shadow-2xl border border-[#EFE4D7] z-50">
+                  <div className="flex items-center justify-between border-b border-[#EFE4D7] pb-2 mb-2.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E46F00]">
                       Holiday Tour Packages
                     </span>
                     <Link
@@ -329,17 +313,17 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
                       Browse all itineraries →
                     </Link>
                   </div>
-                  <div className="grid grid-cols-3 gap-x-4 gap-y-1.5">
+                  <div className="grid grid-cols-3 gap-x-3 gap-y-1">
                     {MENU2.map((item) => (
                       <Link
                         key={item.label}
                         to={item.to}
                         onClick={() => setOpenMenu(null)}
-                        className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] font-semibold text-[#2B2B2B] transition-colors hover:bg-[#FFF5EB] hover:text-[#E46F00]"
+                        className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-semibold text-[#2B2B2B] transition-colors hover:bg-[#FFF5EB] hover:text-[#E46F00]"
                       >
                         <span className="truncate">{item.label}</span>
                         {item.tag && (
-                          <span className={`shrink-0 px-1.5 py-0.5 rounded text-[9px] font-extrabold tracking-wider ${TAG_COLORS[item.tag]}`}>
+                          <span className={`shrink-0 px-1.5 py-0.5 rounded text-[8.5px] font-extrabold tracking-wider ${TAG_COLORS[item.tag]}`}>
                             {item.tag}
                           </span>
                         )}
@@ -352,46 +336,43 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
 
             <Link
               to="/flights"
-              className="rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-white/95 hover:bg-white/10 transition-colors"
+              className="rounded-lg px-3 py-1.5 text-[13px] font-semibold text-white/95 hover:text-[#FFB066] whitespace-nowrap shrink-0 transition-colors"
             >
               Flights
             </Link>
             <Link
               to="/cruise-packages"
-              className="rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-white/95 hover:bg-white/10 transition-colors"
+              className="rounded-lg px-3 py-1.5 text-[13px] font-semibold text-white/95 hover:text-[#FFB066] whitespace-nowrap shrink-0 transition-colors"
             >
               Cruise
             </Link>
             <Link
               to="/visa"
-              className="rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-white/95 hover:bg-white/10 transition-colors"
+              className="rounded-lg px-3 py-1.5 text-[13px] font-semibold text-white/95 hover:text-[#FFB066] whitespace-nowrap shrink-0 transition-colors"
             >
               Visa
             </Link>
           </div>
 
           {/* Right Actions (.nav) */}
-          <nav className="flex items-center gap-2.5 shrink-0" aria-label="Main">
+          <nav className="flex items-center gap-2 shrink-0" aria-label="Main">
             <Link
               to="/plan-with-experts"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FF9A2E] via-[#FF8000] to-[#E46F00] px-4 py-2 text-[13px] font-bold text-white shadow-[0_10px_22px_-10px_rgba(255,128,0,0.8)] hover:brightness-105 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#FF9A2E] via-[#FF8000] to-[#E46F00] px-3.5 py-1.5 text-[12.5px] font-bold text-white whitespace-nowrap shrink-0 shadow-[0_8px_18px_-8px_rgba(255,128,0,0.75)] hover:brightness-105 transition"
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" />
-              </svg>
               Plan with Experts
             </Link>
 
             <Link
               to={loggedUser ? '/account' : '/login'}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[13px] font-semibold text-white hover:bg-white hover:text-[#21242C] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[12.5px] font-semibold text-white whitespace-nowrap shrink-0 hover:bg-white hover:text-[#21242C] transition-colors"
             >
               {loggedUser ? (
                 <>
                   <span className="h-4 w-4 rounded-full bg-[#FF8000] text-white grid place-items-center text-[10px] font-bold">
                     {loggedUser.charAt(0).toUpperCase()}
                   </span>
-                  <span className="max-w-[110px] truncate">{loggedUser}</span>
+                  <span className="max-w-[96px] truncate">{loggedUser}</span>
                 </>
               ) : (
                 'Login'
@@ -404,9 +385,9 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
               aria-label="Open menu"
               aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen(true)}
-              className="lg:hidden grid h-10 w-10 place-items-center rounded-xl border border-white/20 bg-white/10 text-white cursor-pointer"
+              className="lg:hidden grid h-9 w-9 place-items-center rounded-lg border border-white/20 bg-white/10 text-white cursor-pointer"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                 <path d="M3 6h18M3 12h18M3 18h18" />
               </svg>
             </button>
@@ -416,15 +397,15 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
 
       {/* Sticky Quick Search Header on Homepage Scroll */}
       {isHome && stickyVisible && (
-        <div className="fixed top-0 left-0 right-0 z-40 bg-[#1B1714]/95 backdrop-blur-md border-b border-white/10 shadow-xl hidden md:block">
-          <div className="wrap h-14 flex items-center justify-between gap-4">
+        <div className="fixed top-0 left-0 right-0 z-40 bg-[#1B1714]/95 backdrop-blur-md border-b border-white/10 shadow-lg hidden md:block">
+          <div className="wrap h-12 flex items-center justify-between gap-4">
             <Link to="/" className="shrink-0">
-              <span className="font-extrabold text-[17px] text-white tracking-tight">
+              <span className="font-extrabold text-[16px] text-white tracking-tight">
                 ASAP <span className="text-[#FF8000]">HOLIDAYS</span>
               </span>
             </Link>
-            <form onSubmit={handleStickySearch} className="flex items-center gap-2 flex-1 max-w-md bg-white rounded-full pl-4 pr-1.5 py-1">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6F78" strokeWidth="2.4">
+            <form onSubmit={handleStickySearch} className="flex items-center gap-2 flex-1 max-w-md bg-white rounded-full pl-3.5 pr-1 py-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6F78" strokeWidth="2.4">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
               </svg>
@@ -432,17 +413,17 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
                 type="text"
                 value={stickyQuery}
                 onChange={(e) => setStickyQuery(e.target.value)}
-                placeholder="Search from 26+ destinations"
-                className="flex-1 text-sm text-[#21242C] outline-none bg-transparent"
+                placeholder="Search destinations (Bali, Kashmir, Europe...)"
+                className="flex-1 text-xs text-[#21242C] outline-none bg-transparent"
               />
               <button
                 type="submit"
-                className="rounded-full bg-[#FF8000] hover:bg-[#E46F00] px-4 py-1 text-xs font-extrabold text-white cursor-pointer"
+                className="rounded-full bg-[#FF8000] hover:bg-[#E46F00] px-3.5 py-1 text-[11px] font-extrabold text-white cursor-pointer"
               >
                 Go
               </button>
             </form>
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-3 shrink-0">
               <a
                 href="tel:+911140014001"
                 className="text-xs font-bold text-white/90 hover:text-[#FFB066] tabular-nums"
@@ -452,7 +433,7 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => (onOpenPlanWizard ? onOpenPlanWizard() : navigate('/plan-with-experts'))}
-                className="rounded-full bg-gradient-to-r from-[#FF9A2E] to-[#E46F00] px-4 py-1.5 text-xs font-bold text-white cursor-pointer"
+                className="rounded-full bg-gradient-to-r from-[#FF9A2E] to-[#E46F00] px-3.5 py-1 text-xs font-bold text-white cursor-pointer"
               >
                 Plan with Experts
               </button>

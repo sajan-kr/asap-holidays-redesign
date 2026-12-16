@@ -59,8 +59,8 @@ export function MobileBottomNav({ onOpenInquiry }: MobileBottomNavProps) {
             isPlan ? 'text-[#E46F00]' : 'text-[#7A6E62]'
           }`}
         >
-          <span className="w-11 h-11 -mt-5 rounded-[15px] grid place-items-center bg-gradient-to-br from-[#FF9A2E] to-[#E46F00] text-white shadow-[0_8px_18px_rgba(228,111,0,0.38)]">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <span className="w-9 h-9 -mt-2.5 rounded-xl grid place-items-center bg-gradient-to-br from-[#FF9A2E] to-[#E46F00] text-white shadow-[0_6px_14px_rgba(228,111,0,0.35)]">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 3 14.5 9 21 9.5 16 14l1.5 6.5L12 17l-5.5 3.5L8 14 3 9.5 9.5 9z" />
             </svg>
           </span>
