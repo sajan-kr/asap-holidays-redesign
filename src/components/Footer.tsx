@@ -64,8 +64,12 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 pb-6 border-b border-white/10">
           {/* Column 1: Brand + IATA + Rating */}
           <div className="lg:col-span-4 space-y-3">
-            <Link to="/" className="inline-block" aria-label="ASAP Holidays home">
-              <BrandWordmark />
+            <Link to="/" aria-label="ASAP Holidays home" className="shrink-0">
+              <img
+                src="/src/assets/images/logo.png"
+                alt="ASAP Holidays"
+                className="h-12 w-auto object-contain"
+              />
             </Link>
             <p className="text-[#B9B0A5] max-w-sm leading-relaxed text-[13px]">
               Customised holiday tour packages across India, Bali, Maldives, Dubai, Thailand, Singapore &amp; Europe since 2016.
@@ -214,27 +218,24 @@ export function Footer() {
             <button
               type="button"
               onClick={() => setTab('int')}
-              className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
-                tab === 'int' ? 'bg-gradient-to-r from-[#FFB347] to-[#FF8000] text-white' : 'text-[#CFC7BD] hover:text-white'
-              }`}
+              className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors cursor-pointer ${tab === 'int' ? 'bg-gradient-to-r from-[#FFB347] to-[#FF8000] text-white' : 'text-[#CFC7BD] hover:text-white'
+                }`}
             >
               International Tour Packages
             </button>
             <button
               type="button"
               onClick={() => setTab('dom')}
-              className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
-                tab === 'dom' ? 'bg-gradient-to-r from-[#FFB347] to-[#FF8000] text-white' : 'text-[#CFC7BD] hover:text-white'
-              }`}
+              className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors cursor-pointer ${tab === 'dom' ? 'bg-gradient-to-r from-[#FFB347] to-[#FF8000] text-white' : 'text-[#CFC7BD] hover:text-white'
+                }`}
             >
               India Tour Packages
             </button>
             <button
               type="button"
               onClick={() => setTab('hon')}
-              className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
-                tab === 'hon' ? 'bg-gradient-to-r from-[#FFB347] to-[#FF8000] text-white' : 'text-[#CFC7BD] hover:text-white'
-              }`}
+              className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors cursor-pointer ${tab === 'hon' ? 'bg-gradient-to-r from-[#FFB347] to-[#FF8000] text-white' : 'text-[#CFC7BD] hover:text-white'
+                }`}
             >
               Honeymoon Packages
             </button>

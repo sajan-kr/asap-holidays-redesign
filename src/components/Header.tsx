@@ -96,6 +96,7 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
   const [openMenu, setOpenMenu] = useState<'m1' | 'm2' | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [stickyVisible, setStickyVisible] = useState(false);
+  const [compactHeader, setCompactHeader] = useState(false);
   const [stickyQuery, setStickyQuery] = useState('');
   const [loggedUser, setLoggedUser] = useState<string | null>(null);
 
@@ -135,9 +136,11 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
   useEffect(() => {
     if (!isHome) {
       setStickyVisible(false);
+      setCompactHeader(false);
       return;
     }
     const onScroll = () => {
+      setCompactHeader(window.scrollY > 28);
       setStickyVisible(window.scrollY > 460);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -169,11 +172,10 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
   return (
     <>
       <header
-        className={`w-full z-40 transition-colors ${
-          isHome
-            ? 'sticky top-0 bg-[#1B1714]/95 backdrop-blur-md text-white border-b border-white/10'
-            : 'sticky top-0 bg-[#1B1714] text-white border-b border-white/10'
-        }`}
+        className={`w-full z-40 transition-colors ${isHome
+          ? `sticky -top-7 bg-[#1B1714]/95 backdrop-blur-md text-white border-b border-white/10 ${stickyVisible ? 'md:invisible md:pointer-events-none' : ''} ${compactHeader ? 'bg-[#1B1714]' : ''}`
+          : 'sticky top-0 bg-[#1B1714] text-white border-b border-white/10'
+          }`}
       >
         {/* Top Utility Strip (.hx-strip) */}
         <div className="border-b border-white/10 bg-black/30 text-[11px] text-white/85">
@@ -222,13 +224,17 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
         {/* Main Header Row */}
         <div className="wrap h-14 flex items-center justify-between gap-4">
           <Link to="/" aria-label="ASAP Holidays home" className="shrink-0">
-            <BrandWordmark />
+            <img
+              src="/src/assets/images/logo.png"
+              alt="ASAP Holidays"
+              className="h-12 w-auto object-contain"
+            />
           </Link>
 
           {/* Center Navigation */}
           <div
             ref={navCapRef}
-            className="hidden lg:flex items-center gap-1 relative"
+            className="hidden lg:flex items-center gap-1 relative rounded-full border border-white/20 bg-black/20 px-2 py-1"
           >
             {/* Explore Destinations */}
             <div className="relative">
@@ -236,9 +242,8 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
                 type="button"
                 aria-expanded={openMenu === 'm1'}
                 onClick={() => setOpenMenu((prev) => (prev === 'm1' ? null : 'm1'))}
-                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  openMenu === 'm1' ? 'bg-white text-[#21242C]' : 'text-white/95 hover:text-[#FFB066]'
-                }`}
+                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${openMenu === 'm1' ? 'bg-white text-[#21242C]' : 'text-white/95 hover:text-[#FFB066]'
+                  }`}
               >
                 Destinations
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
@@ -266,9 +271,8 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
                         key={item.label}
                         to={item.to}
                         onClick={() => setOpenMenu(null)}
-                        className={`flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-semibold transition-colors hover:bg-[#FFF5EB] hover:text-[#E46F00] ${
-                          item.to === '/destinations' ? 'text-[#E46F00] font-bold col-span-2' : 'text-[#2B2B2B]'
-                        }`}
+                        className={`flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-semibold transition-colors hover:bg-[#FFF5EB] hover:text-[#E46F00] ${item.to === '/destinations' ? 'text-[#E46F00] font-bold col-span-2' : 'text-[#2B2B2B]'
+                          }`}
                       >
                         <span className="truncate">{item.label}</span>
                         {item.tag && (
@@ -289,9 +293,8 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
                 type="button"
                 aria-expanded={openMenu === 'm2'}
                 onClick={() => setOpenMenu((prev) => (prev === 'm2' ? null : 'm2'))}
-                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  openMenu === 'm2' ? 'bg-white text-[#21242C]' : 'text-white/95 hover:text-[#FFB066]'
-                }`}
+                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${openMenu === 'm2' ? 'bg-white text-[#21242C]' : 'text-white/95 hover:text-[#FFB066]'
+                  }`}
               >
                 Holiday Packages
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
@@ -397,47 +400,19 @@ export function Header({ onOpenPlanWizard, onOpenInquiry }: HeaderProps) {
 
       {/* Sticky Quick Search Header on Homepage Scroll */}
       {isHome && stickyVisible && (
-        <div className="fixed top-0 left-0 right-0 z-40 bg-[#1B1714]/95 backdrop-blur-md border-b border-white/10 shadow-lg hidden md:block">
-          <div className="wrap h-12 flex items-center justify-between gap-4">
-            <Link to="/" className="shrink-0">
-              <span className="font-extrabold text-[16px] text-white tracking-tight">
-                ASAP <span className="text-[#FF8000]">HOLIDAYS</span>
-              </span>
-            </Link>
-            <form onSubmit={handleStickySearch} className="flex items-center gap-2 flex-1 max-w-md bg-white rounded-full pl-3.5 pr-1 py-1">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6F78" strokeWidth="2.4">
+        <div className="fixed top-0 left-0 right-0 z-40 hidden md:block bg-white border-b border-[#E8DED3] shadow-lg">
+          <div className="wrap min-h-[66px] flex items-center justify-center gap-4 py-2 relative">
+            <p className="text-[#252525] text-lg font-semibold whitespace-nowrap">
+              Plan your <em className="font-serif text-[#FF8900]">Dream</em> holiday
+            </p>
+            <form onSubmit={handleStickySearch} className="flex items-center gap-3 w-full max-w-[420px] rounded-full border-2 border-[#FFB575] bg-white pl-4 pr-1 py-1 shadow-[0_0_12px_rgba(255,137,0,0.35)]">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#252525" strokeWidth="2.2" aria-hidden="true" className="shrink-0">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
               </svg>
-              <input
-                type="text"
-                value={stickyQuery}
-                onChange={(e) => setStickyQuery(e.target.value)}
-                placeholder="Search destinations (Bali, Kashmir, Europe...)"
-                className="flex-1 text-xs text-[#21242C] outline-none bg-transparent"
-              />
-              <button
-                type="submit"
-                className="rounded-full bg-[#FF8000] hover:bg-[#E46F00] px-3.5 py-1 text-[11px] font-extrabold text-white cursor-pointer"
-              >
-                Go
-              </button>
+              <input type="search" aria-label="Search destinations" value={stickyQuery} onChange={(e) => setStickyQuery(e.target.value)} placeholder="Search destinations" className="min-w-0 flex-1 bg-transparent text-sm text-[#252525] placeholder:text-[#555] outline-none" />
+              <button type="submit" className="rounded-full bg-gradient-to-r from-[#FF9A2E] to-[#FF8000] px-5 py-2.5 text-sm font-bold text-white cursor-pointer hover:brightness-105">Go</button>
             </form>
-            <div className="flex items-center gap-3 shrink-0">
-              <a
-                href="tel:+911140014001"
-                className="text-xs font-bold text-white/90 hover:text-[#FFB066] tabular-nums"
-              >
-                +91-11-40014001
-              </a>
-              <button
-                type="button"
-                onClick={() => (onOpenPlanWizard ? onOpenPlanWizard() : navigate('/plan-with-experts'))}
-                className="rounded-full bg-gradient-to-r from-[#FF9A2E] to-[#E46F00] px-3.5 py-1 text-xs font-bold text-white cursor-pointer"
-              >
-                Plan with Experts
-              </button>
-            </div>
           </div>
         </div>
       )}
